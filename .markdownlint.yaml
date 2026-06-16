@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Kartoza.com <info@kartoza.com>
+# SPDX-License-Identifier: MIT
+default: true
+# Allow long lines in tables / link rows.
+MD013:
+  line_length: 120
+  tables: false
+  code_blocks: false
+# In-line HTML is fine (we use it for hero blocks and grid cards).
+MD033: false
+# First line doesn't have to be a top-level heading (we hide nav on index.md).
+MD041: false
+# Duplicate headings across sections are fine.
+MD024: false

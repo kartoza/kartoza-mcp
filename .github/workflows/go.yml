@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Kartoza.com <info@kartoza.com>
+# SPDX-License-Identifier: MIT
+name: 🧪 Go CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v22
+
+      - name: Run gofmt
+        run: nix develop --command gofmt -l . | tee gofmt.out && test ! -s gofmt.out
+
+      - name: Run go vet
+        run: nix develop --command go vet ./...
+
+      - name: Run tests
+        run: nix develop --command go test -race -v ./...
+
+      - name: Build static binary
+        run: nix run .#build
+
+      - name: Upload binary artefact
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: spatial-cluster-linux-amd64
+          path: spatial-cluster-static
+          if-no-files-found: error

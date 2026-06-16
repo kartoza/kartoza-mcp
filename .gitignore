@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Kartoza.com <info@kartoza.com>
+# SPDX-License-Identifier: MIT
+
+# ----- Build artefacts -----
+spatial-cluster
+spatial-cluster-static
+spatial-cluster-linux-*
+spatial-cluster-darwin-*
+spatial-cluster-windows-*
+spatial-cluster-test
+*.exe
+dist/
+build/
+bin/
+
+# ----- Brand pack source (kept locally; only curated assets are committed) -----
+Kartoza_BrandPack_v*/
+
+# ----- mkdocs output -----
+site/
+
+# ----- Nix / direnv / IDE noise -----
+.direnv/
+result
+result-*
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----- Agent / Claude scratch -----
+.agent/
+.claude/
+claude.sh
+claude.out
+PROMPT.log
+
+# ----- Go test/coverage -----
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# ----- OS noise -----
+.DS_Store
+Thumbs.db

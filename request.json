@@ -1,0 +1,13 @@
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+        "name": "cluster_points",
+        "arguments": {
+            "geojson": "{\"type\": \"FeatureCollection\", \"features\": [{\"type\": \"Feature\", \"geometry\": {\"type\": \"Point\", \"coordinates\": [0.0, 0.0]}, \"properties\": {}}, {\"type\": \"Feature\", \"geometry\": {\"type\": \"Point\", \"coordinates\": [0.001, 0.001]}, \"properties\": {}}]}",
+            "eps": 1000,
+            "minPts": 2
+        }
+    }
+}

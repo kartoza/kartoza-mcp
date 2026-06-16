@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Cluster Lab | Kartoza</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>Spatial Cluster Lab</h1>
+            </div>
+            <div class="header-actions">
+                <span class="badge">v1.0.0</span>
+                <a href="https://kartoza.com" target="_blank" class="credit-link">by Kartoza.com</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="sidebar">
+                <div class="sidebar-card glass">
+                    <h2>Parameters</h2>
+                    <div class="control-group">
+                        <label for="eps-slider">Epsilon (meters): <span id="eps-value">1000</span></label>
+                        <input type="range" id="eps-slider" min="10" max="10000" step="10" value="1000">
+                    </div>
+                    <div class="control-group">
+                        <label for="min-pts-slider">Min Points: <span id="min-pts-value">3</span></label>
+                        <input type="range" id="min-pts-slider" min="2" max="50" step="1" value="3">
+                    </div>
+                    <button id="re-cluster-btn" class="primary-btn">Update Clusters</button>
+                </div>
+
+                <div class="sidebar-card glass drop-zone" id="drop-zone">
+                    <div class="drop-icon"></div>
+                    <h3>Drop GeoJSON here</h3>
+                    <p>or click to upload</p>
+                    <input type="file" id="file-input" hidden accept=".geojson,.json">
+                </div>
+
+                <div class="sidebar-card glass stats-card">
+                    <h2>Session Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Points</span>
+                            <span id="stat-points" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Clusters</span>
+                            <span id="stat-clusters" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="map-container" class="glass">
+                <div id="map"></div>
+                <div class="map-overlay">
+                    <div class="overlay-msg" id="status-msg">Upload points to begin</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-info">
+                Developed by <span class="accent">Kartoza.com</span> &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/kartoza" target="_blank">Github</a>
+                <a href="https://kartoza.com/blog" target="_blank">Blog</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js" type="module"></script>
+</body>
+</html>
